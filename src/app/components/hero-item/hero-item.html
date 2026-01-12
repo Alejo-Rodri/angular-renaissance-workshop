@@ -1,0 +1,27 @@
+<div [class]="isHero() ? 'hero-item' : 'hero-item hero-villain'">
+    <div class="image">
+        <img [src]="hero().image" alt="Hero Image">
+    </div>
+    <div class="details">
+        <div class="hero-name">
+            {{ hero().name }}
+            @if (isHero()) { 🦸 } @else { 🦹 }
+        </div>
+
+        <div class="hero-powerstats">
+            @for (powerStat of hero().powerstats | keyvalue; track powerStat.key) {
+                <span>{{ powerStat.key | titlecase }}: {{ powerStat.value }}</span>
+                <div class="hero-powerstats-button">
+                    <button class="btn btn-gray text-sm"
+                    [disabled]="powerStat.value === 100" 
+                    (click)="incrementPowerStat(powerStat.key)"
+                >+</button>
+                <button class="btn btn-gray text-sm"
+                    [disabled]="powerStat.value === 0"
+                    (click)="decrementPowerStat(powerStat.key)"
+                >-</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
