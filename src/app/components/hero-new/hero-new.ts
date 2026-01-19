@@ -1,10 +1,12 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Hero } from '../../shared/interfaces/hero.interface';
+import { heroNameValidator } from '../../shared/validators/hero-name.validators';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-hero-new',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TitleCasePipe],
   templateUrl: './hero-new.html',
   styleUrl: './hero-new.scss',
 })
@@ -14,7 +16,7 @@ export class HeroNew {
   message = signal('');
 
   heroForm: FormGroup = this.#formBuilder.group({
-    name: ['Joker', Validators.required],
+    name: ['Joker', Validators.required, heroNameValidator],
     image: ['https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/sm/370-joker.jpg'],
     alignment: ['bad'],
     powerstats: this.#formBuilder.group({
@@ -25,7 +27,9 @@ export class HeroNew {
       power: [43, [Validators.required, Validators.max(100), Validators.min(0)]],
       combat: [70, [Validators.required, Validators.max(100), Validators.min(0)]],
     })
-  })
+  });
+
+  powerstats: string[] = ['intelligence', 'strength', 'speed', 'durability', 'power', 'combat']
 
   addHero() {
     if (this.heroForm.invalid) {
