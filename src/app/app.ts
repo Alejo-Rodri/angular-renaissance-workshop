@@ -1,23 +1,20 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { HeroList } from './components/hero-list/hero-list';
-import { HeroNew } from './components/hero-new/hero-new';
-import { Hero as HeroService } from './shared/services/hero';
-import { Hero as HeroInterface } from './shared/interfaces/hero.interface';
+import { Component, signal } from '@angular/core';
 import { Header } from './shared/components/header/header';
 import { Footer } from './shared/components/footer/footer';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [HeroList, HeroNew, Header, Footer],
-  templateUrl: './app.html',
+  imports: [Header, Footer, RouterOutlet],
+  template: `
+    <main 
+      class="grid grid-rows-[auto_1fr_auto] min-h-screen max-w-screen-2x1 justify-between mx-auto pt-4">
+      <app-header class="col-span-3" />
+      <router-outlet />
+      <app-footer class="col-span-3" />
+    </main>
+  `
 })
 export class App {
   protected readonly title = signal<string>('angular-renaissance-workshop');
-  readonly #heroService = inject(HeroService);
-
-  heroes = computed(() => this.#heroService.findAll());
-
-  addHero(hero: HeroInterface) {
-    this.#heroService.add(hero);
-  }
 }
