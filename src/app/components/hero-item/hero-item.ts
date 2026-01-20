@@ -7,7 +7,6 @@ import { KeyValuePipe, TitleCasePipe } from '@angular/common';
   selector: 'app-hero-item',
   imports: [KeyValuePipe, TitleCasePipe],
   templateUrl: './hero-item.html',
-  styleUrl: './hero-item.scss',
 })
 export class HeroItem {
   hero = input.required<Hero>();

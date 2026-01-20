@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Hero as HeroInterface } from '../interfaces/hero.interface';
+import { Hero as HeroInterface, PowerStat } from '../interfaces/hero.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -50,8 +50,16 @@ export class Hero {
     }
   ]);
 
-  addHero(hero: HeroInterface) {
+  add(hero: HeroInterface) {
     this.heroes.update(h => [...h, hero]);
     console.log('heroes => ', this.heroes())
+  }
+
+  update(hero: HeroInterface, powerstat: PowerStat, value: number) {
+    hero.powerstats[powerstat] += value;
+  }
+
+  findAll(): HeroInterface[] {
+    return this.heroes();
   }
 }
