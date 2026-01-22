@@ -28,5 +28,16 @@
             </div>
         }
         
+        <hr class="m-4 border-amber-600" />
+        <span 
+            class="btn btn-gray mr-2 text-x1"
+            [routerLink]="['/hero', 'update', hero().id]"
+        > Update
+        </span>
+        <span 
+            class="btn btn-blue text-x1"
+            [routerLink]="['/hero', hero().id]"
+        > View
+        </span>
     </div>
 </div>
