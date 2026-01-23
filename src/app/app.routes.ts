@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { heroResolver } from './shared/resolvers/hero.resolver';
+import { heroIdMatcher } from './shared/matchers/hero-id.matchers';
 
 export const routes: Routes = [
     {
@@ -15,11 +17,13 @@ export const routes: Routes = [
             },
             {
                 path: 'update/:id',
-                loadComponent: () => import('./pages/hero/hero-update/hero-update').then(c => c.HeroUpdate)
+                loadComponent: () => import('./pages/hero/hero-update/hero-update').then(c => c.HeroUpdate),
+                resolve: { hero: heroResolver }
             },
             {
                 path: ':id',
-                loadComponent: () => import('./pages/hero/hero-detail/hero-detail').then(c => c.HeroDetail)
+                loadComponent: () => import('./pages/hero/hero-detail/hero-detail').then(c => c.HeroDetail),
+                matcher: heroIdMatcher
             }
         ]
     },

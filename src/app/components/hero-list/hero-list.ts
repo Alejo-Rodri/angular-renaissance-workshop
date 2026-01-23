@@ -14,7 +14,7 @@ export class HeroList {
 
   readonly #heroService = inject(HeroService)
 
-  savePowerStats({hero, powerstat, value}: HeroPowerStatsChange) {
-    this.#heroService.update(hero, powerstat, value);
+  savePowerStats({ hero, powerstat, value }: HeroPowerStatsChange) {
+    this.#heroService.updatePowerstat(hero, powerstat, value);
   }
 }

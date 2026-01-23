@@ -17,7 +17,7 @@ export class Hero {
         power: 47,
         combat: 100
       },
-      image: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/sm/70-batman.jpg',
+      image: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/70-batman.jpg',
       alignment: 'good'
     },
     {
@@ -31,7 +31,7 @@ export class Hero {
         "power": 71,
         "combat": 28
       },
-      image: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/sm/235-ego.jpg',
+      image: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/235-ego.jpg',
       alignment: 'bad',
     },
     {
@@ -45,21 +45,75 @@ export class Hero {
         power: 84,
         combat: 85
       },
-      image: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/sm/620-spider-man.jpg',
+      image: 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/620-spider-man.jpg',
       alignment: 'good'
     }
   ]);
+
+  readonly defaultHero: HeroInterface = {
+    id: Math.floor(Math.random() * 10000) + 1000,
+    name: 'Joker',
+    image: "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/370-joker.jpg",
+    alignment: 'bad',
+    powerstats: {
+      intelligence: 100,
+      strength: 10,
+      speed: 12,
+      durability: 60,
+      power: 43,
+      combat: 70,
+    }
+  };
+
+  readonly NullHero: HeroInterface = {
+    id: Math.floor(Math.random() * 1000) + 100000,
+    name: 'Not found',
+    image: 'not-found.png',
+    alignment: 'bad',
+    powerstats: {
+      intelligence: -1,
+      strength: -1,
+      speed: -1,
+      durability: -1,
+      power: -1,
+      combat: -1
+    }
+  };
 
   add(hero: HeroInterface) {
     this.heroes.update(h => [...h, hero]);
     console.log('heroes => ', this.heroes())
   }
 
-  update(hero: HeroInterface, powerstat: PowerStat, value: number) {
+  update(heroToUpdate: HeroInterface) {
+    this.heroes.set(this.heroes().map(h => h.id === heroToUpdate.id ? heroToUpdate : h))
+  }
+
+  updatePowerstat(hero: HeroInterface, powerstat: PowerStat, value: number) {
     hero.powerstats[powerstat] += value;
+  }
+
+  remove(hero: HeroInterface) {
+    const index = this.heroes().findIndex(h => h.id === hero.id);
+
+    if (index !== -1) {
+      this.heroes().splice(index, 1);
+    }
   }
 
   findAll(): HeroInterface[] {
     return this.heroes();
+  }
+
+  findOne(id: number): HeroInterface {
+    return this.heroes().find(h => h.id === id) || this.NullHero;
+  }
+
+  isDefaultHero(hero: HeroInterface): boolean {
+    return this.defaultHero.id === hero.id;
+  }
+
+  isNullHero(hero: HeroInterface): boolean {
+    return this.NullHero.id === hero.id;
   }
 }

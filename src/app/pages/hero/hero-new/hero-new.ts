@@ -18,12 +18,7 @@ export class HeroNew {
   readonly #heroService = inject(HeroService)
   readonly #router = inject(Router)
   
-  addHero(_hero: HeroInterface) {
-    const hero: HeroInterface = {
-      ..._hero,
-      id: Math.floor(Math.random() * 100) +1
-    };
-
+  addHero(hero: HeroInterface) {
     console.log('creating hero', hero)
     this.#heroService.add(hero);
     this.#router.navigate(['/home'])
